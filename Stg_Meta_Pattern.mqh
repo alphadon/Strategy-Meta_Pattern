@@ -131,13 +131,13 @@ class Stg_Meta_Pattern : public Strategy {
     if (_ohlc[0].open > 0 && _ohlc[1].open > 0) {  // Checks for invalid candles.
       PatternCandle1 _pattern1(_ohlc[0]);
       PatternCandle2 _pattern2(_ohlc);
-      if (_pattern2.CheckPattern(::Meta_Pattern_Strategy_Pattern_2CandlePattern)) {
+      if (_pattern2.CheckPattern((int)::Meta_Pattern_Strategy_Pattern_2CandlePattern)) {
         _strat_ref = strats.GetByKey(2);
         if (_strat_ref.IsSet()) {
           return _strat_ref;
         }
       }
-      if (_pattern1.CheckPattern(::Meta_Pattern_Strategy_Pattern_1CandlePattern)) {
+      if (_pattern1.CheckPattern((int)::Meta_Pattern_Strategy_Pattern_1CandlePattern)) {
         _strat_ref = strats.GetByKey(1);
       }
     }
